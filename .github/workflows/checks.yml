@@ -16,7 +16,7 @@ jobs:
           version: "0.13.8"
       - run: uv python install
       - run: uv sync --locked
-      - run: uv run --locked ruff check --extend-select COM812 .
+      - run: uv run --locked ruff check .
       - run: uv run --locked ruff format --check .
       - run: uv run --locked pyright
       - run: uv run --locked python -W error::FutureWarning -m unittest discover -s tests -v

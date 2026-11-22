@@ -102,10 +102,10 @@ results/               # five GIFs
 ## Development
 
 ```sh
-uv run ruff check --extend-select COM812 .
-uv run ruff format --check .
-uv run pyright
-uv run python -W error::FutureWarning -m unittest discover -s tests -v
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked pyright
+uv run --locked python -W error::FutureWarning -m unittest discover -s tests -v
 ```
 
 ## License
