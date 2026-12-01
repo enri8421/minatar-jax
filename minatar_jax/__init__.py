@@ -7,4 +7,4 @@ from minatar_jax.factory import NAMES as NAMES
 from minatar_jax.factory import Name as Name
 from minatar_jax.factory import make as make
 
-__all__ = ["Agent", "Environment", "State", "NAMES", "Name", "make"]
+__all__ = ["NAMES", "Agent", "Environment", "Name", "State", "make"]

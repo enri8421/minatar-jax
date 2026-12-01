@@ -1,3 +1,4 @@
+# --- project ------------------------------------------------------------------
 [project]
 name = "minatar-jax"
 version = "0.1.0"
@@ -6,36 +7,66 @@ readme = "README.md"
 license = "GPL-3.0-only"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "jax>=0.4,<1",
-    "flax>=0.12,<1",
-    "optax>=0.2,<1",
+    "jax>=0.12,<0.13",
+    "flax>=0.12,<0.13",
+    "optax>=0.2,<0.3",
     "numpy>=2,<3",
     "pydantic>=2.10,<3",
     "pydantic-settings>=2.8,<3",
     "pillow>=10,<13",
 ]
 
+# --- dev tools: pinned, identical in every repo -------------------------------
 [dependency-groups]
 dev = [
-    "pyright==1.1.414",
-    "ruff==0.17.5",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+    "ty==1.0.0",
 ]
 
+# --- uv -----------------------------------------------------------------------
 [tool.uv]
-package = false
+package = false  # just scripts: nothing to build or install
 
+# --- ruff: formatter + linter -------------------------------------------------
 [tool.ruff]
-required-version = "==0.17.5"
 line-length = 100
 
 [tool.ruff.lint]
-select = ["E4", "E7", "E9", "F", "I"]
+select = [
+    "E", "W",  # pycodestyle
+    "F",       # pyflakes
+    "I",       # import sorting
+    "UP",      # pyupgrade: modern syntax for the configured Python version
+    "B",       # bugbear: likely bugs
+    "SIM",     # simplifications
+    "C4",      # comprehensions
+    "NPY",     # numpy-specific rules
+    "RUF",     # ruff-specific rules
+]
+ignore = [
+    "E501",    # line too long: the formatter handles wrapping
+    "E741",    # ambiguous names like `l`/`I`/`O`: common in maths/ML code
+]
+allowed-confusables = ["–", "−", "×"]  # en dash, minus sign, multiplication sign: used on purpose
 
 [tool.ruff.format]
-line-ending = "lf"
+line-ending = "lf"  # always write \n line endings
 
-[tool.pyright]
-include = ["demo.py", "minatar_jax", "tests"]
-pythonVersion = "3.12"
-typeCheckingMode = "standard"
-reportUnnecessaryTypeIgnoreComment = true
+# --- ty: type checker ---------------------------------------------------------
+[tool.ty.analysis]
+return-type-inference = "always"  # infer return types of unannotated functions
+
+[tool.ty.terminal]
+error-on-warning = true  # warnings fail the check (locally and in CI)
+
+[tool.ty.rules]
+unused-ignore-comment = "error"          # `ty: ignore` that no longer suppresses anything
+possibly-unresolved-reference = "error"  # name bound only on some paths (if/loop)
+
+# --- pytest: tests ------------------------------------------------------------
+[tool.pytest]
+testpaths = ["tests"]
+pythonpath = ["."]                         # repos are scripts, not packages: import from the repo root
+filterwarnings = ["error::FutureWarning"]  # FutureWarnings fail the tests (locally and in CI)
+strict = true                              # unknown markers/config keys and xfail passes are errors
