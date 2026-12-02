@@ -91,12 +91,12 @@ passed explicitly through `reset(key, n_envs=...)`, `step(state, actions)`, and
 `observe(state)`.
 
 ```text
-minatar_jax/agent.py    # Flax NNX networks and the TD(0) update
-minatar_jax/factory.py  # explicit game factory
-minatar_jax/environments/
-demo.py                # train and record one episode
-scripts/reproduce.sh    # five fixed presets
-results/               # five GIFs
+minatar_jax/agent.py       # Flax NNX networks and the TD(0) update
+minatar_jax/factory.py     # explicit game factory
+minatar_jax/environments/  # the five games and their shared base
+demo.py                    # train and record one episode
+scripts/reproduce.sh       # five fixed presets
+results/                   # five GIFs
 ```
 
 ## Development
